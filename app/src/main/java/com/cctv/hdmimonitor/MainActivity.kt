@@ -1,28 +1,28 @@
 package com.cctv.hdmimonitor
 
-import android.app.Activity
-import android.os.Bundle
-import android.view.Gravity
-import android.widget.LinearLayout
-import android.widget.TextView
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import com.jiangdg.ausbc.base.CameraActivity
+import com.jiangdg.ausbc.widget.AspectRatioTextureView
+import com.jiangdg.ausbc.widget.IAspectRatio
 
-class MainActivity : Activity() {
+class MainActivity : CameraActivity() {
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+    private lateinit var cameraContainer: FrameLayout
 
-        val layout = LinearLayout(this)
-        layout.orientation = LinearLayout.VERTICAL
-        layout.gravity = Gravity.CENTER
-        layout.setBackgroundColor(android.graphics.Color.BLACK)
+    override fun getRootView(layoutInflater: LayoutInflater): View {
+        cameraContainer = FrameLayout(this)
+        cameraContainer.setBackgroundColor(android.graphics.Color.BLACK)
+        return cameraContainer
+    }
 
-        val statusText = TextView(this)
-        statusText.text = "Mobile CCTV Monitor\n\nUSB capture card connect karein"
-        statusText.textSize = 22f
-        statusText.gravity = Gravity.CENTER
-        statusText.setTextColor(android.graphics.Color.WHITE)
+    override fun getCameraView(): IAspectRatio {
+        return AspectRatioTextureView(this)
+    }
 
-        layout.addView(statusText)
-        setContentView(layout)
+    override fun getCameraViewContainer(): ViewGroup {
+        return cameraContainer
     }
 }
