@@ -1,15 +1,12 @@
-
 package com.cctv.hdmimonitor
 
+import android.app.Activity
 import android.os.Bundle
 import android.view.Gravity
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 
-class MainActivity : AppCompatActivity() {
-
-    private lateinit var statusText: TextView
+class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -19,7 +16,7 @@ class MainActivity : AppCompatActivity() {
         layout.gravity = Gravity.CENTER
         layout.setBackgroundColor(android.graphics.Color.BLACK)
 
-        statusText = TextView(this)
+        val statusText = TextView(this)
         statusText.text = "Mobile CCTV Monitor\n\nUSB capture card connect karein"
         statusText.textSize = 22f
         statusText.gravity = Gravity.CENTER
